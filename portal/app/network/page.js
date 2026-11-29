@@ -9,14 +9,14 @@ async function sendRequest(formData) {
   const partnerId = String(formData.get('partner') || '');
   const message = String(formData.get('message') || '').trim().slice(0, 1000);
   const { data: p } = await sb.from('network_partners').select('firm, name, email').eq('id', partnerId).eq('active', true).maybeSingle();
-  if (!p?.email) redirect('/network');
+  if (!p) redirect('/network');
   const { error } = await sb.from('network_intros').insert({ partner_id: partnerId, user_id: user.id, message: message || null });
   if (error) redirect('/network?error=1');
   const who = profile?.full_name || profile?.email;
   const contact = [`Name: ${profile?.full_name || '-'}`, `Email: ${profile?.email}`, `Phone: ${profile?.phone || '-'}`].join('\n');
   const body = `Hello,\n\nA client of THE BUSINESS CLERK would like to speak with ${p.firm}.\n\n${contact}${message ? `\n\nTheir message:\n${message}` : ''}\n\nReply to this email to contact them directly.\n\nTHE BUSINESS CLERK\nhello@thebusinessclerk.com`;
-  await sendEmail(p.email, `New client request from THE BUSINESS CLERK: ${who}`, body, { replyTo: profile?.email });
-  await notifyStaff({ subject: `Partner request sent: ${who} to ${p.firm}`, text: `Copy of the request sent to ${p.firm} (${p.email}):\n\n${contact}${message ? `\n\nMessage:\n${message}` : ''}` }).catch(() => {});
+  if (p.email) await sendEmail(p.email, `New client request from THE BUSINESS CLERK: ${who}`, body, { replyTo: profile?.email });
+  await notifyStaff({ subject: `Partner request${p.email ? '' : ' (forward manually)'}: ${who} to ${p.firm}`, text: `${p.email ? `Copy of the request sent to ${p.firm} (${p.email})` : `${p.firm} has no email saved yet. Please forward this request to them`}:\n\n${contact}${message ? `\n\nMessage:\n${message}` : ''}` }).catch(() => {});
   redirect('/network?sent=1');
 }
 
@@ -43,14 +43,14 @@ export default async function Network({ searchParams }) {
         {p.bio && <p style={{ margin: 0 }}>{p.bio}</p>}
         {p.note && <p className="muted" style={{ margin: 0, fontSize: 13 }}>{p.note}</p>}
         <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        {p.email && <details><summary className="btn small" style={{ display: 'inline-block' }}>Send a message</summary>
+        <details><summary className="btn small" style={{ display: 'inline-block' }}>Send a message</summary>
           <form action={sendRequest} style={{ marginTop: 10 }}>
             <input type="hidden" name="partner" value={p.id} />
             <label>Short message (optional)<textarea name="message" rows="3" maxLength="1000" placeholder="What do you need help with?" /></label>
             <p className="muted" style={{ fontSize: 13, margin: '4px 0 8px' }}>They'll receive your name, email and phone number.</p>
             <button className="btn small">Send request</button>
           </form>
-          </details>}
+          </details>
           {p.languages?.length > 0 && <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{p.languages.map(l => <span key={l} style={{ fontSize: 12, padding: '3px 10px', borderRadius: 999, background: '#E3EEEC', color: '#0F4C5C', fontWeight: 600 }}>{l}</span>)}</div>}
         </div>
       </div>))}</div>
