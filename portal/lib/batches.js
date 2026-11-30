@@ -28,19 +28,41 @@ export const scheduleLabel = (handling, weekday) => !BATCH[handling] ? '' : hand
 
 // Daily job: open a forwarding task for each client whose shipping day is today and who has mail waiting
 export async function createDueBatches() {
-  const db = supabaseAdmin(); const today = etToday(); let created = 0;
+  const db = supabaseAdmin(); const today = etToday(); let created = 0, noMail = 0;
   const { data: prefs } = await db.from('mail_preferences').select('entity_id, handling, forward_day, entities(id, legal_name, mail_service)').in('handling', Object.keys(BATCH));
   for (const p of prefs || []) {
     if (!p.entities?.mail_service || !isShipDay(p.handling, p.forward_day, today)) continue;
     const { count } = await db.from('mail_items').select('id', { count: 'exact', head: true }).eq('entity_id', p.entity_id).eq('status', 'forward_requested');
-    if (!count) continue;
+    if (!count) { if (await sendNoMailNotice(db, p, today)) noMail++; continue; }
     const { data: open } = await db.from('orders').select('id').eq('entity_id', p.entity_id).eq('kind', 'mail_batch').not('status', 'in', '(completed,cancelled)').limit(1);
     if (open?.length) continue;
     const label = `Mail forwarding: ${BATCH[p.handling]} shipment (${today.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`;
     const { data: o } = await db.from('orders').insert({ entity_id: p.entity_id, kind: 'mail_batch', service: label, status: 'received', source: 'staff', details: { schedule: p.handling, ship_date: today.toISOString().slice(0, 10) } }).select().single();
     if (o) { await db.from('order_events').insert({ order_id: o.id, status: 'received', note: `Scheduled ${BATCH[p.handling]} forwarding: ${count} item${count > 1 ? 's' : ''} waiting.` }); created++; }
   }
-  return created;
+  return { created, noMail };
+}
+
+// Previous shipping day before `d` for this schedule (start of the period that ends today)
+export function prevShipDay(handling, weekday, from = etToday()) {
+  const d = new Date(from); for (let i = 0; i < 70; i++) { d.setDate(d.getDate() - 1); if (isShipDay(handling, weekday, d)) return d; } return null;
+}
+
+// Shipping day with nothing to ship: if no mail at all arrived this period, tell the client (Annual Essentials Pack promise:
+// "if nothing arrives in a period, you get a 'no mail received' notice"). Items still held for another reason (e.g. Form 1583
+// not approved yet, or waiting for the client's choice) mean mail did arrive, so no notice is sent. One notice per shipping day.
+const NO_MAIL_SUBJECT = 'No mail received this period';
+async function sendNoMailNotice(db, p, today) {
+  const since = prevShipDay(p.handling, p.forward_day, today) || new Date(today.getTime() - 7 * 864e5);
+  const { count: arrived } = await db.from('mail_items').select('id', { count: 'exact', head: true }).eq('entity_id', p.entity_id).gte('received_at', since.toISOString());
+  if (arrived) return false;
+  const { count: sent } = await db.from('notifications').select('id', { count: 'exact', head: true }).eq('entity_id', p.entity_id).like('subject', NO_MAIL_SUBJECT + '%').gte('created_at', today.toISOString());
+  if (sent) return false;
+  const name = p.entities?.legal_name || 'your company';
+  const period = `${since.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} to ${today.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+  await notifyEntity(p.entity_id, { category: 'mail', subject: `${NO_MAIL_SUBJECT}: ${name}`,
+    text: `No mail arrived for ${name} at our Florida office from ${period}, so there is nothing to forward on this ${BATCH[p.handling]} shipping day.\n\nYour next shipping day: ${nextShipDay(p.handling, p.forward_day, today)?.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) || 'see Mail settings'}.` });
+  return true;
 }
 
 // Staff ship the selected items in one package: each item is billed as forwarded, postage is recorded once, one tracking number for all

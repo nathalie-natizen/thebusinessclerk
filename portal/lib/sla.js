@@ -68,7 +68,7 @@ export function clientExpectation(o) {
     return o.kind === 'launch' ? `We expect to deliver by ${fmt(d)}.` : `We expect to file by ${fmt(d)}.`;
   }
   if (s === 'submitted' && stateKinds(o.kind)) return 'Florida usually processes online filings within 2–5 business days. We update this page as soon as it’s approved.';
-  if (s === 'submitted' && o.kind === 'ein') return 'With an SSN or ITIN the IRS usually issues the EIN the same day; by fax it typically takes 4–8 weeks.';
+  if (s === 'submitted' && o.kind === 'ein') return 'With an SSN or ITIN the IRS usually issues the EIN the same day; by fax it usually comes back in about 4 business days.';
   return null;
 }
 

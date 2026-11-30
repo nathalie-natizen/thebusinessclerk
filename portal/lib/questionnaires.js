@@ -12,7 +12,7 @@ export const QUESTIONNAIRES = {
     fields: [
       { name: 'responsible_name', label: 'Responsible party: full legal name', type: 'text', required: true, help: 'The owner or officer who controls the company.' },
       { name: 'responsible_title', label: 'Their title', type: 'select', options: ['Member', 'Managing member', 'Manager', 'President', 'CEO', 'Owner'], required: true },
-      { name: 'tax_id_type', label: 'Does the responsible party have a U.S. SSN or ITIN?', type: 'radio', options: ['Yes, SSN', 'Yes, ITIN', 'No (we will apply by fax; takes longer)'], required: true },
+      { name: 'tax_id_type', label: 'Does the responsible party have a U.S. SSN or ITIN?', type: 'radio', options: ['Yes, SSN', 'Yes, ITIN', 'No (we will apply by fax; usually about 4 business days)'], required: true },
       { name: 'members', label: 'How many members/owners does the company have?', type: 'number', required: true },
       { name: 'activity', label: 'What does the business do? (main activity)', type: 'text', required: true, help: 'e.g. "Bookkeeping services", "Online retail of clothing".' },
       { name: 'start_date', label: 'Business start date (or expected)', type: 'date' },
