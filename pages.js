@@ -133,7 +133,7 @@ Not included: amendments, DBA (fictitious name) registration, customized legal d
 - Whether the LLC is member-managed or manager-managed
 - For the EIN: the responsible party's details
 ## How long does it take?
-We file with Florida within 1 business day of receiving your complete information, and Florida usually processes online filings within 2–5 business days. EINs for owners with a U.S. Social Security number are often issued the same day; owners without one apply by fax or mail, which takes longer. We can't control state or IRS processing times, but we submit promptly and keep you updated.
+We file with Florida within 1 business day of receiving your complete information, and Florida usually processes online filings within 2–5 business days. EINs for owners with a U.S. Social Security number are often issued the same day; owners without one apply by fax, and the IRS usually faxes the EIN back in about 4 business days. We can't control state or IRS processing times, but we submit promptly and keep you updated.
 ## After your company is formed
 Your company will need a bank account, possibly local business licenses, and its first annual report between January 1 and May 1 of next year. With auto-renew, we file it for you every year for $${P.annualReport} plus the state fee, so you don't have to track the deadline. Want a website and email too? Add a [Launch Pack](launch-pack.html).`,
   aside: rel => priceCard('Florida LLC Formation', `$${P.formation}`, 'one time', ['Articles of Organization', `State fee ($${F.llcArticles}) included`, 'Operating agreement template', 'First-year registered agent', `EIN add-on: $${P.ein}`], 'get-started.html', 'Start my LLC', rel) + linksCard('Guides', [['resources/how-to-form-an-llc-in-florida.html', 'How to form an LLC in Florida'], ['resources/florida-llc-for-non-residents.html', 'Florida LLC for non-residents'], ['resources/llc-vs-corporation-florida.html', 'LLC vs. corporation']], rel),
@@ -287,7 +287,7 @@ pages.push(servicePage({
 - **Florida business address** with mail scanning, so you can receive mail from abroad
 - **Launch Pack** option: domain, email and website
 ## What international owners should know
-- **EIN without an SSN**: the IRS processes these applications by fax or mail, which can take several weeks. We prepare the form and submit it for you.
+- **EIN without an SSN**: we apply by fax with a return fax number, and the IRS usually faxes the EIN back in about 4 business days. We prepare the form and submit it for you.
 - **Bank accounts**: some U.S. banks require an in-person visit; others open accounts online. We explain the requirements, but we can't guarantee approval.
 - **Tax filings**: foreign-owned single-member LLCs generally must file IRS Form 5472 with a pro forma Form 1120 every year, even with no income. Penalties for missing it can reach $25,000. We'll refer you to a qualified tax professional.
 - **Immigration**: owning a U.S. company does not by itself give you the right to live or work in the U.S. Ask an immigration attorney.

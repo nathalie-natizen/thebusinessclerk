@@ -101,7 +101,7 @@ No incluye: enmiendas, registro de nombre comercial (DBA), documentos legales pe
 - Nombres y direcciones de los socios o gerentes
 - Si la LLC será administrada por los socios o por gerentes
 ## ¿Cuánto tarda?
-Presentamos ante Florida en 1 día hábil tras recibir toda su información, y Florida suele procesar las presentaciones en línea en 2 a 5 días hábiles. El EIN para quien no tiene SSN se solicita por fax o correo y puede tardar algunas semanas. No controlamos los tiempos del estado ni del IRS, pero presentamos todo rápido y te mantenemos informado.`,
+Presentamos ante Florida en 1 día hábil tras recibir toda su información, y Florida suele procesar las presentaciones en línea en 2 a 5 días hábiles. El EIN para quien no tiene SSN se solicita por fax, y el IRS suele devolverlo por fax en unos 4 días hábiles. No controlamos los tiempos del estado ni del IRS, pero presentamos todo rápido y te mantenemos informado.`,
   aside: rel => priceCard('Formación de LLC', $(P.formation), 'pago único', ['Articles of Organization', `Tarifa estatal (US$ ${F.llcArticles}) incluida`, 'Modelo de acuerdo operativo', 'Primer año de agente registrado', `EIN opcional: ${$(P.ein)}`], 'es/empezar.html', 'Abrir mi LLC', rel) + linksCard('Guías', [['es/guias/como-abrir-una-llc-en-florida.html', 'Cómo abrir una LLC en Florida'], ['es/guias/llc-en-florida-para-no-residentes.html', 'LLC en Florida para no residentes']], rel),
   faqs: [
     ['¿Cuánto cuesta abrir una LLC en Florida?', `La tarifa del estado es de US$ ${F.llcArticles} (US$ 100 de presentación más US$ 25 por la designación del agente registrado). Nuestro paquete de ${$(P.formation)} incluye esa tarifa, nuestro servicio y un año de agente registrado.`],
@@ -124,7 +124,7 @@ const intl = servicePage({
 - **Dirección comercial en Florida** con escaneo de correo
 - **Paquete de lanzamiento** opcional: dominio, correo y sitio web
 ## Lo que todo extranjero debe saber
-- **EIN sin SSN**: el IRS procesa estas solicitudes por fax o correo, lo que puede tardar algunas semanas. Preparamos y enviamos el formulario por ti.
+- **EIN sin SSN**: lo solicitamos por fax con un número de retorno, y el IRS suele devolver el EIN por fax en unos 4 días hábiles. Preparamos y enviamos el formulario por ti.
 - **Cuenta bancaria**: algunos bancos estadounidenses exigen una visita en persona; otros abren cuentas en línea. Te explicamos los requisitos, pero no podemos garantizar la aprobación.
 - **Obligaciones fiscales**: las LLC de un solo dueño extranjero generalmente deben presentar cada año el Formulario 5472 del IRS con un Formulario 1120 pro forma, aunque no tengan ingresos. La multa por no presentarlo puede llegar a US$ 25,000. Te referimos a un profesional de impuestos calificado.
 - **Inmigración**: tener una empresa en EE. UU. no te da, por sí solo, derecho a vivir o trabajar en el país. Consulta con un abogado de inmigración.
@@ -232,7 +232,7 @@ No necesitas ser ciudadano ni residente de EE. UU. para ser dueño de una LLC en
 - Una **dirección de correo** para la empresa, que puede ser un servicio de dirección comercial en EE. UU.
 - El **nombre de la empresa** y los datos de los socios o gerentes
 ## Cómo obtener el EIN sin SSN
-Sin número de Seguro Social no puedes usar la solicitud en línea del IRS. Debes enviar el Formulario SS-4 por fax o correo, lo que puede tardar algunas semanas. No necesitas un ITIN solo para obtener el EIN de tu LLC.
+Sin número de Seguro Social no puedes usar la solicitud en línea del IRS. Debes enviar el Formulario SS-4 por fax; con un número de fax de retorno, el IRS suele devolver el EIN en unos 4 días hábiles. No necesitas un ITIN solo para obtener el EIN de tu LLC.
 ## Cómo abrir una cuenta bancaria en EE. UU.
 Los requisitos varían. Algunos bancos exigen una visita en persona; algunos bancos digitales y fintechs aceptan socios no residentes a distancia. Ten a mano los Articles presentados, la carta del EIN, el operating agreement y tu pasaporte.
 ## Obligaciones fiscales

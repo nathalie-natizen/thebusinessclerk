@@ -98,7 +98,7 @@ You don't need to be a U.S. citizen or resident to own a Florida LLC. Many inter
 - A **mailing address** for your company, which can be a U.S. business address service
 - A **company name** and the details of the owners or managers
 ## Getting an EIN without an SSN
-Without a U.S. Social Security number you can't use the IRS online EIN application. You submit Form SS-4 by fax or mail instead, which can take several weeks. You don't need an ITIN just to get an EIN for your LLC.
+Without a U.S. Social Security number you can't use the IRS online EIN application. You submit Form SS-4 by fax instead; with a return fax number the IRS usually faxes the EIN back in about 4 business days. You don't need an ITIN just to get an EIN for your LLC.
 ## Opening a U.S. bank account
 Requirements vary by bank. Some require an in-person visit; some online banks and fintech providers accept non-resident owners remotely. Have your filed Articles, EIN letter, operating agreement and passport ready.
 ## Tax filings to know about
