@@ -26,6 +26,7 @@ export default async function Account({ searchParams }) {
   const { profile } = await requireUser();
   return (<Shell profile={profile}>
     <h1>Account</h1>
+    {searchParams?.reset && <p className="note">Choose your new password below, then press Save password.</p>}
     <p className="sub">Signed in as {profile?.email}. To change your sign-in email, contact us.</p>
     {searchParams?.saved && <p className="ok-msg">Saved.</p>}
     <form className="stack" action={save}>
@@ -36,14 +37,14 @@ export default async function Account({ searchParams }) {
         <span>Text me when mail or legal notices arrive for my companies. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.</span></label>
       <button className="btn">Save</button>
     </form>
-    <form className="stack" action={setPassword} style={{ marginTop: 28 }}>
-      <h2 style={{ margin: 0 }}>Password (optional)</h2>
+    <form className="stack" action={setPassword} style={{ marginTop: 28 }} id="password">
+      <h2 style={{ margin: 0 }}>{searchParams?.reset ? 'New password' : 'Password (optional)'}</h2>
       <p className="muted">Set a password if you'd rather not wait for an email link each time. You can always sign in with an email link too.</p>
       {searchParams?.pw === 'ok' && <p className="ok-msg">Password saved.</p>}
       {searchParams?.pw === 'short' && <p className="err">Use at least 10 characters.</p>}
       {searchParams?.pw === 'mismatch' && <p className="err">The two passwords don't match.</p>}
       {searchParams?.pw === 'error' && <p className="err">We couldn't save that password. Try a different one.</p>}
-      <label>New password<input name="password" type="password" autoComplete="new-password" minLength={10} /></label>
+      <label>New password<input name="password" type="password" autoComplete="new-password" minLength={10} autoFocus={!!searchParams?.reset} /></label>
       <label>Repeat new password<input name="password2" type="password" autoComplete="new-password" minLength={10} /></label>
       <button className="btn sec">Save password</button>
     </form>
