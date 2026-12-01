@@ -19,7 +19,7 @@ async function create(formData) {
   if (g('notes')) await sb.from('entity_notes').insert({ entity_id: e.id, notes: g('notes') });
   const emails = String(formData.get('emails') || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(x => /^\S+@\S+\.\S+$/.test(x));
   for (const email of emails) {
-    const { data: p } = await sb.from('profiles').select('id').ilike('email', email).maybeSingle();
+    const { data: p } = await sb.from('profiles').select('id').eq('email', String(email).trim().toLowerCase()).maybeSingle();
     if (p) await sb.from('entity_members').upsert({ entity_id: e.id, user_id: p.id });
     else await sb.from('invitations').upsert({ email, entity_id: e.id });
   }

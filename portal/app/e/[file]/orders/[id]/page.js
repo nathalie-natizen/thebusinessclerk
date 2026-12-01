@@ -32,6 +32,7 @@ async function saveQuestionnaire(fd) {
   const { q, missing } = collect(def, fd);
   for (const f of def.fields.filter(f => f.type === 'file')) if (!q[f.name] && o.details?.q?.[f.name]) q[f.name] = o.details.q[f.name];
   if (missing.length) return { error: `Please complete: ${missing.join('; ')}` };
+  if (def.fields.some(f => f.type === 'file' && q[f.name] && !String(q[f.name]).startsWith(o.entity_id + '/'))) return { error: 'Upload failed. Please try again.' };
   await supabaseAdmin().from('orders').update({ details: { ...(o.details || {}), q, q_submitted_at: new Date().toISOString() } }).eq('id', o.id);
   if (o.status === 'information_needed') await setOrderStatus({ orderId: o.id, status: 'received', note: 'Questionnaire completed by client.', notify: false, userId: user.id });
   await ping(o, 'Questionnaire completed');
@@ -45,6 +46,7 @@ async function reply(fd) {
   const o = await loadOrder(String(fd.get('order_id'))); if (!o) return { error: 'Not allowed.' };
   const text = String(fd.get('message') || '').trim().slice(0, 3000); const path = String(fd.get('file_path') || '');
   if (!text && !path) return { error: 'Write your answer or attach a file.' };
+  if (path && !path.startsWith(o.entity_id + '/')) return { error: 'Upload failed. Please try again.' };
   const db = supabaseAdmin();
   const replies = [...(o.details?.replies || []), { at: new Date().toISOString(), text, file: path || null }];
   await db.from('orders').update({ details: { ...(o.details || {}), replies } }).eq('id', o.id);
@@ -72,6 +74,7 @@ async function requestRevision(fd) {
   if (o.status !== 'submitted') return { error: 'You can request a revision once we deliver your work for review.' };
   const text = String(fd.get('message') || '').trim().slice(0, 5000); const path = String(fd.get('file_path') || '') || null;
   if (!text && !path) return { error: 'Describe all the changes you want in this revision.' };
+  if (path && !path.startsWith(o.entity_id + '/')) return { error: 'Upload failed. Please try again.' };
   const r = await logRevision({ order: o, text, file: path, by: 'client', userId: user.id });
   if (r.error) return r;
   await ping(o, `Revision ${r.n} of ${r.allowed} requested`);

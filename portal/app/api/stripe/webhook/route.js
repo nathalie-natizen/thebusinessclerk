@@ -78,7 +78,7 @@ export async function POST(req) {
     if (Object.keys(flags).length) await db.from('entities').update(flags).eq('id', entity.id);
     if (KINDS[key]) await createPaidOrder(entity, key, { amount: s.amount_total, source: s.metadata?.entity_id ? 'portal' : 'website', ref: s.id });
     if (email) {
-      const { data: prof } = await db.from('profiles').select('id').ilike('email', email).maybeSingle();
+      const { data: prof } = await db.from('profiles').select('id').eq('email', String(email).trim().toLowerCase()).maybeSingle();
       if (prof) await db.from('entity_members').upsert({ entity_id: entity.id, user_id: prof.id });
       else await db.from('invitations').upsert({ email: email.toLowerCase(), entity_id: entity.id });
       if (s.customer_details?.phone && prof) await db.from('profiles').update({ phone: s.customer_details.phone }).eq('id', prof.id).is('phone', null);

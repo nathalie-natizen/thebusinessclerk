@@ -66,7 +66,7 @@ export async function submitIntake(_prev, fd) {
     orders.push(o);
   }
   // Give the client portal access: link now if they already have a login, otherwise on first sign-in
-  const { data: prof } = await db.from('profiles').select('id').ilike('email', email).maybeSingle();
+  const { data: prof } = await db.from('profiles').select('id').eq('email', String(email).trim().toLowerCase()).maybeSingle();
   if (prof) await db.from('entity_members').upsert({ entity_id: entity.id, user_id: prof.id });
   else await db.from('invitations').upsert({ email, entity_id: entity.id });
 

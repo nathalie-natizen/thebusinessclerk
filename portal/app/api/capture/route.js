@@ -13,6 +13,8 @@ export async function POST(req) {
   if (!col || !img || typeof img === 'string' || !img.size) return NextResponse.json({ error: 'No photo received.' }, { status: 400 });
   if (img.size > 4 * 1024 * 1024 || !/^image\/(jpeg|png|webp)$/.test(img.type)) return NextResponse.json({ error: 'Please retake the photo.' }, { status: 400 });
   const db = supabaseAdmin();
+  const { data: app } = await db.from('cmra_applications').select('status').eq('entity_id', t.entity_id).maybeSingle();
+  if (['submitted', 'verified', 'filed'].includes(app?.status)) return NextResponse.json({ error: 'Your Form 1583 is already with our team. Contact us if something changed.' }, { status: 409 });
   const path = `${t.entity_id}/phone-${slot}-${Date.now()}.jpg`;
   const { error } = await db.storage.from('compliance').upload(path, Buffer.from(await img.arrayBuffer()), { contentType: img.type });
   if (error) return NextResponse.json({ error: 'Upload failed. Try again.' }, { status: 500 });

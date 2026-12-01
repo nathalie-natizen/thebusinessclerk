@@ -23,7 +23,7 @@ async function addMember(fd) {
   const email = String(fd.get('email') || '').trim().toLowerCase(); if (!/^\S+@\S+\.\S+$/.test(email)) return;
   const db = supabaseAdmin(); const r = fd.get('role') === 'owner' ? 'owner' : 'member';
   const rec = { name: clip(fd.get('name')), phone: clip(fd.get('phone'), 40), title: clip(fd.get('title'), 60) };
-  const { data: p } = await db.from('profiles').select('id, full_name, phone').ilike('email', email).maybeSingle();
+  const { data: p } = await db.from('profiles').select('id, full_name, phone').eq('email', String(email).trim().toLowerCase()).maybeSingle();
   if (p) {
     await db.from('entity_members').upsert({ entity_id: e.id, user_id: p.id, role: r, title: rec.title });
     await db.from('profiles').update({ full_name: p.full_name || rec.name, phone: p.phone || rec.phone }).eq('id', p.id);

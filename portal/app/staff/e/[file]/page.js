@@ -65,7 +65,7 @@ async function addMember(fd) {
   const { sb } = await requireStaff();
   const entity_id = String(fd.get('entity_id')); const email = String(fd.get('email') || '').trim().toLowerCase();
   if (!/^\S+@\S+\.\S+$/.test(email)) return;
-  const { data: p } = await sb.from('profiles').select('id').ilike('email', email).maybeSingle();
+  const { data: p } = await sb.from('profiles').select('id').eq('email', String(email).trim().toLowerCase()).maybeSingle();
   if (p) await sb.from('entity_members').upsert({ entity_id, user_id: p.id });
   else await sb.from('invitations').upsert({ email, entity_id });
   revalidatePath('/staff/e/[file]', 'page');

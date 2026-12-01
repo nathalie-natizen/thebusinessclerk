@@ -23,10 +23,10 @@ export async function GET(req) {
     const sb = supabaseServer();
     const { data: { user } } = await sb.auth.getUser();
     if (!user) return NextResponse.redirect(new URL('/login', req.url));
-    const { data: o } = await sb.from('orders').select('details').eq('id', id).maybeSingle(); // RLS
+    const { data: o } = await sb.from('orders').select('entity_id, details').eq('id', id).maybeSingle(); // RLS
     const key = url.searchParams.get('key') || '';
     const path = key.startsWith('reply') ? o?.details?.replies?.[parseInt(key.slice(5))]?.file : o?.details?.q?.[key];
-    if (!path || typeof path !== 'string') return new NextResponse('Not found', { status: 404 });
+    if (!path || typeof path !== 'string' || !path.startsWith(o.entity_id + '/')) return new NextResponse('Not found', { status: 404 }); // only files in this company's folder
     const { data, error } = await supabaseAdmin().storage.from('uploads').createSignedUrl(path, 300, url.searchParams.get('view') ? undefined : { download: true });
     if (error) return new NextResponse('File unavailable', { status: 404 });
     return NextResponse.redirect(data.signedUrl);
