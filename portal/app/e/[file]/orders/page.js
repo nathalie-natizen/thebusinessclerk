@@ -26,7 +26,7 @@ async function placeOrder(fd) {
   if (!process.env.STRIPE_SECRET_KEY) { // card payments not activated yet: order goes to the team now, charged later
     await recordAcceptance(e, [kind], { name: sign, email: profile?.email || user.email, userId: user.id });
     const o = await createPaidOrder(e, kind, { source: 'portal', unpaid: true });
-    redirect(needsQuestionnaire(kind) ? `/e/${file}/orders/${o.id}?new=1` : `/e/${file}/orders?placed=1`);
+    redirect(needsQuestionnaire(kind) ? `/e/${file}/orders/${o.id}?new=placed` : `/e/${file}/orders?placed=1`);
   }
   const r = await chargeOnFile(e, kind);
   if (!r.ok && r.reason !== 'no_card') redirect(`/e/${file}/orders?declined=1`);

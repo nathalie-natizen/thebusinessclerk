@@ -33,3 +33,6 @@ input,select,textarea{font:15px Inter,sans-serif;padding:10px 12px;border:1px so
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .top.staff .in{gap:14px;max-width:1400px}.top.staff a{font-size:13.5px}.top.staff .who{display:none}
+
+/* Phones: long button labels wrap instead of pushing the page sideways */
+@media (max-width:520px){.btn{white-space:normal;text-align:center;max-width:100%}}

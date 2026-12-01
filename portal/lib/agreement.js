@@ -7,7 +7,7 @@ import { FILINGS, FILING_KINDS } from './filings';
 export const AGREEMENT_VERSION = '2026-11-27-draft3';
 const CO = 'THE BUSINESS CLERK LLC';
 
-const NAMES = { llc: 'Florida LLC Formation', corp: 'Florida Corporation Formation', ra: 'Florida Registered Agent', annual_report: 'Annual Report Filing', ein: 'EIN Application', mail: 'Business Address & Mail (Mail Service Addendum)', launch: 'Launch Pack' };
+const NAMES = { llc: 'Florida LLC Formation', corp: 'Florida Corporation Formation', ra: 'Florida Registered Agent', annual_report: 'Annual Report Filing', ein: 'EIN Application', mail: 'Business Address & Mail (Mail Service Addendum)', launch: 'Launch Pack', bundle: 'Annual Essentials Pack' };
 for (const [k, f] of Object.entries(FILINGS)) NAMES[k] = f.name;
 const ORDER = ['llc', 'corp', 'bundle', 'ra', 'annual_report', 'ein', 'mail', 'launch', ...FILING_KINDS];
 const fmt = d => new Date(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/New_York' });
