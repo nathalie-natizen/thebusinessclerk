@@ -46,7 +46,7 @@ export default async function Orders({ params, searchParams }) {
     <span className="file">{e.file_number}</span><h1 style={{ marginTop: 8 }}>{e.legal_name}</h1>
     <EntityTabs file={e.file_number} active="orders" />
     {searchParams?.paid && <div className="note">Payment received. Your order is below.</div>}
-    {searchParams?.placed && <div className="note">Order placed. It shows Pending payment on the Billing tab until it is charged to this company's card on file.</div>}
+    {searchParams?.placed && <div className="note">Order placed. Your order is below.</div>}
     {searchParams?.declined && <div className="note">Your card was declined. Update the card on the Billing tab and try again.</div>}
 
     {pick ? <section className="card" style={{ marginBottom: 18 }}>
@@ -58,7 +58,7 @@ export default async function Orders({ params, searchParams }) {
         <label style={{ display: 'flex', gap: 10, fontWeight: 400, alignItems: 'flex-start' }}><input type="checkbox" name="service_terms" required style={{ minHeight: 'auto', marginTop: 4 }} /><span>{draft?.type === 'addendum' ? 'I have read and agree to this Addendum.' : draft?.type === 'none' ? 'I confirm this order under my existing Client Service Agreement.' : 'I have read and agree to the Client Service Agreement.'}</span></label>
         <p style={{ margin: 0 }}><strong>{price ? `${money(price.unit_amount)}${price.recurring ? ` per ${price.recurring.interval}` : ''}` : priceText(pick)}</strong>{stateFeeNote(pick)}</p>
         {card ? <label style={{ display: 'flex', gap: 10, fontWeight: 400, alignItems: 'flex-start' }}><input type="checkbox" name="charge_ok" required style={{ minHeight: 'auto', marginTop: 4 }} /><span>Charge this to {card.brand.toUpperCase()} ending {card.last4}, the card on file for {e.legal_name}{price?.recurring ? ', renewing automatically until I cancel' : ''}. <Link href={`/e/${e.file_number}/billing`}>Use a different card</Link></span></label>
-          : <p className="note" style={{ margin: 0 }}>{process.env.STRIPE_SECRET_KEY ? <>This company has no card on file yet. Place the order and add a card on the Billing tab: the order is charged automatically as soon as the card is saved, and it shows as <strong>Pending payment</strong> until then.</> : <>Card payments are being activated. Your order goes to our team now and shows <strong>Pending payment</strong> on your Billing tab; it is charged to this company's card on file.</>}</p>}
+          : <p className="note" style={{ margin: 0 }}>{process.env.STRIPE_SECRET_KEY ? <>This company has no card on file yet. Place the order and add a card on the Billing tab: the order is charged automatically as soon as the card is saved, and it shows as <strong>Pending payment</strong> until then.</> : <>Your order goes to our team right away. The charge appears on this company's Billing tab.</>}</p>}
         <div className="row" style={{ gap: 8 }}><button className="btn" style={{ flex: '0 0 auto' }}>{card ? `Pay ${price ? money(price.unit_amount) : priceText(pick)} and place order` : process.env.STRIPE_SECRET_KEY ? 'Place order and add card' : 'Place order'}</button><Link className="btn sec" style={{ flex: '0 0 auto' }} href={`/e/${e.file_number}/orders`}>Cancel</Link></div>
       </form>
     </section> : <section className="card" style={{ marginBottom: 18 }}><h3>Order a service for this company</h3>

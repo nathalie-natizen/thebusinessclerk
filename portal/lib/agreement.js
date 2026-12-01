@@ -1,10 +1,10 @@
 // Client Service Agreement: general terms + one schedule per service the client chose.
 // Adding a service later creates a dated Addendum with only that service's schedule.
-// DRAFT pending attorney review. Change the text here and bump AGREEMENT_VERSION; signed copies are stored as accepted.
+// Change the text here and bump AGREEMENT_VERSION; signed copies are stored as accepted.
 import { clientTerms } from './guidelines';
 import { FILINGS, FILING_KINDS } from './filings';
 
-export const AGREEMENT_VERSION = '2026-11-27-draft3';
+export const AGREEMENT_VERSION = '2026-12-01';
 const CO = 'THE BUSINESS CLERK LLC';
 
 const NAMES = { llc: 'Florida LLC Formation', corp: 'Florida Corporation Formation', ra: 'Florida Registered Agent', annual_report: 'Annual Report Filing', ein: 'EIN Application', mail: 'Business Address & Mail (Mail Service Addendum)', launch: 'Launch Pack', bundle: 'Annual Essentials Pack' };
@@ -71,8 +71,8 @@ const SCHEDULE_TERMS = {
     'Items with no instruction are held 30 days. After a further 15-day notice, ordinary mail may be shredded; checks, legal papers and packages are never shredded without your instruction.',
     'Monthly charges are billed on the card on file at month end with an itemized statement. When this service ends, we will forward or return remaining mail per your instruction and handle later mail as USPS rules require.'],
   bundle: [
-    'The Annual Essentials Pack combines the Registered Agent, Annual Report Filing and Business Address & Mail schedules of this Agreement, which apply in full, for one yearly fee of $389 charged to the card on file.',
-    'While the pack is active, mail is forwarded on the schedule you choose (weekly, every two weeks or monthly) and you pay only postage at cost: there are no per-item, package or forwarding fees. Open & scan is not included; if you request it, it is billed at the regular price, including pages above 10 per item.',
+    'The Annual Essentials Pack combines the Registered Agent, Annual Report Filing and Business Address & Mail schedules of this Agreement, which apply except as stated in this schedule, for one yearly fee of $389 charged to the card on file.',
+    'While the pack is active, mail is forwarded on the schedule you choose (weekly, every two weeks or monthly) and you pay only postage at cost: the monthly address fee, per-item fees, package fees and forwarding fees in the Business Address & Mail schedule do not apply. Open & scan is not included; if you request it, it is billed at the regular price, including pages above 10 per item.',
     'The Florida annual report state fee is not included and is charged at cost when we file.',
     'The pack renews automatically every year until you cancel. It replaces any separate registered agent or mail subscription for the same company. The current year is not prorated on cancellation.'],
   launch: [

@@ -99,7 +99,7 @@ export default async function OrderPage({ params, searchParams }) {
     <h2 style={{ marginTop: 0 }}>{o.service}</h2>
     <p><span className={`pill ${o.status === 'information_needed' ? 'urgent' : ['completed', 'delivered'].includes(o.status) ? 'ok' : ''}`}>{statusLabel(o.status, o.kind)}</span> <span className="muted">Ordered {fmtDate(o.created_at)}</span></p>
     {(() => { const x = clientExpectation({ ...o, entities: { status: e.status } }); return x ? <p className="muted" style={{ marginTop: 0 }}>{x}</p> : null; })()}
-    {searchParams?.new && <div className="note">{searchParams.new === 'placed' ? 'Order placed (payment pending).' : 'Payment received.'} Please complete the questionnaire below so we can start.</div>}
+    {searchParams?.new && <div className="note">{searchParams.new === 'placed' ? 'Order placed.' : 'Payment received.'} Please complete the questionnaire below so we can start.</div>}
     {ask && <div className="note"><strong>Action needed:</strong> {ask.note}</div>}
 
 
