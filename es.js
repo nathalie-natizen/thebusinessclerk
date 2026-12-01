@@ -1,5 +1,5 @@
 const C = require('./config');
-const P = C.prices, F = C.stateFees;
+const P = C.prices, F = Object.fromEntries(Object.entries(C.stateFees).map(([k, v]) => [k, String(v).replace('.', ',')])); // decimal comma in PT/ES (US$ 125,00)
 const { servicePage, priceCard, linksCard, chooser, filingsTable } = require('./pages');
 const { buildGuides } = require('./articles');
 const homeL = require('./homeL');

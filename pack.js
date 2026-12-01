@@ -1,6 +1,7 @@
 // Annual Essentials Pack: the main recurring plan. Hero card (home EN/PT/ES) and its own page in each language.
 const C = require('./config');
 const P = C.prices, F = C.stateFees;
+const dc = v => String(v).replace('.', ','); // decimal comma for PT/ES
 const SEP = P.raAnnual + P.annualReport + 12 * P.mailBasic; // price if bought separately
 const SAVE = SEP - P.bundle;
 const START = lang => `https://app.thebusinessclerk.com/start?service=bundle&lang=${lang}`;
@@ -94,7 +95,7 @@ Not included: the Florida annual report state fee (at cost) and postage for forw
     content: `
 ## O que está incluído
 - **Agente registrado na Flórida o ano todo.** Um escritório com equipe na Flórida recebe documentos judiciais e avisos do estado da sua empresa e coloca no seu portal no mesmo dia útil, com alertas por e-mail e SMS.
-- **Relatório anual enviado por nós.** Todo mês de janeiro abrimos seu relatório anual no portal; você confirma as alterações e enviamos à Flórida antes de 1º de maio. A taxa estadual (US$ ${F.llcAnnual} LLC / US$ ${F.corpAnnual} corporação) é cobrada pelo custo no envio.
+- **Relatório anual enviado por nós.** Todo mês de janeiro abrimos seu relatório anual no portal; você confirma as alterações e enviamos à Flórida antes de 1º de maio. A taxa estadual (US$ ${dc(F.llcAnnual)} LLC / US$ ${dc(F.corpAnnual)} corporação) é cobrada pelo custo no envio.
 - **Endereço comercial profissional na Flórida.** Um endereço real com seu número de caixa postal privada (PMB) para site, faturas, extratos e marketing.
 - **Correspondência encaminhada na sua frequência.** Toda semana, a cada 15 dias ou todo mês. Juntamos tudo o que chegar e enviamos em um só pacote. **Você paga só a postagem:** sem taxa por envelope, pacote ou encaminhamento.
 - **Não chegou nada? Avisamos você.** Se nenhuma correspondência chegar no período, você recebe um aviso de “nenhuma correspondência recebida” no portal.
@@ -127,7 +128,7 @@ Não incluído: a taxa estadual do relatório anual (pelo custo) e a postagem da
     content: `
 ## Qué incluye
 - **Agente registrado en Florida todo el año.** Una oficina con personal en Florida recibe los documentos legales y avisos del estado de tu empresa y los pone en tu portal el mismo día hábil, con alertas por correo y SMS.
-- **Reporte anual presentado por nosotros.** Cada enero abrimos tu reporte anual en el portal; confirmas los cambios y lo presentamos ante Florida antes del 1 de mayo. La tarifa estatal (US$ ${F.llcAnnual} LLC / US$ ${F.corpAnnual} corporación) se cobra al costo al presentar.
+- **Reporte anual presentado por nosotros.** Cada enero abrimos tu reporte anual en el portal; confirmas los cambios y lo presentamos ante Florida antes del 1 de mayo. La tarifa estatal (US$ ${dc(F.llcAnnual)} LLC / US$ ${dc(F.corpAnnual)} corporación) se cobra al costo al presentar.
 - **Dirección comercial profesional en Florida.** Una dirección real con tu número de buzón privado (PMB) para tu web, facturas, estados de cuenta y marketing.
 - **Reenvío de correo con tu frecuencia.** Cada semana, cada 15 días o cada mes. Juntamos todo lo que llegue y te lo enviamos en un solo paquete. **Solo pagas el franqueo:** sin cargos por sobre, paquete ni reenvío.
 - **¿No llegó nada? Te avisamos.** Si no llega correo en el período, recibes un aviso de “no se recibió correo” en tu portal.
